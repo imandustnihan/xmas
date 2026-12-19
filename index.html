@@ -176,5 +176,44 @@ addEventListener('resize',build);
 build();requestAnimationFrame(frame);
 })();
 </script>
+ <audio id="xmasAudio" loop preload="auto">
+  <source src="new-year.mp3" type="audio/mpeg">
+</audio>
+
+<button id="xmasMusicBtn" type="button" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 215, 128, 0.85);
+  background: rgba(15, 25, 22, 0.82);
+  color: #f8f5ec;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+">
+  ♫ Müziği Aç
+</button>
+
+<script>
+  const xmasAudio = document.getElementById('xmasAudio');
+  const xmasMusicBtn = document.getElementById('xmasMusicBtn');
+  xmasAudio.volume = 0.35;
+
+  xmasMusicBtn.addEventListener('click', async () => {
+    if (xmasAudio.paused) {
+      try {
+        await xmasAudio.play();
+        xmasMusicBtn.textContent = '❚❚ Müziği Kapat';
+      } catch (_) {}
+    } else {
+      xmasAudio.pause();
+      xmasMusicBtn.textContent = '♫ Müziği Aç';
+    }
+  });
+</script>
 </body>
 </html>
