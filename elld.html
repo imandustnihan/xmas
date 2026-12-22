@@ -189,11 +189,11 @@ function draw(){
    x.font=`700 ${cdEm}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;x.globalAlpha=fade;x.fillStyle='#ffe9b0';x.shadowColor='rgba(255,190,70,.7)';x.shadowBlur=10*S;
    x.fillText('Yeni yıla: '+(dd?dd+' gün ':'')+p(hh)+':'+p(mm)+':'+p(ss),cx,cdY);x.shadowBlur=0;x.globalAlpha=1}
  }
- if(NI.isNew&&NI.since<30)drawFinale();
+ if(NI.isNew&&NI.since<130)drawFinale();
 }
 
 function drawFinale(){
- const age=NI.since,fadeIn=cl(age/.9),fadeOut=age<22?1:cl((30-age)/8),alpha=fadeIn*fadeOut;
+ const age=NI.since,fadeIn=cl(age/.9),fadeOut=age<120?1:cl((130-age)/10),alpha=fadeIn*fadeOut;
  if(alpha<=0)return;
  const x=ctx,pulse=1+.018*Math.sin(t*4),bw=Math.min(W*.9,780*S),bh=Math.min(H*.18,150*S),mx=cx,my=H*.49;
  const left=mx-bw/2,topY=my-bh/2,r=Math.min(22*S,bh*.2);
